@@ -1,15 +1,15 @@
 #ifndef RECORD_STRUCTURES_H
 #define RECORD_STRUCTURES_H
-using namespace std;
+// Owner: P2 - the single place where sizes, layouts and file names are defined.
 #include <algorithm>
 #include <cstring>
 #include <string>
 
 // ---- files ----
 const int HEADER_SIZE = (int)sizeof(int);                 // every data file starts with an int header
-const std::string DOCTORS_FILE = "data/doctors.dat";
+const std::string DOCTORS_FILE      = "data/doctors.dat";
 const std::string APPOINTMENTS_FILE = "data/appointments.dat";
-const std::string LINKS_FILE = "indexes/secondary_links.dat";
+const std::string LINKS_FILE        = "indexes/secondary_links.dat";
 
 // ---- field sizes ----
 const int ID_SIZE = 15;

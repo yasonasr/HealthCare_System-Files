@@ -1,5 +1,6 @@
 #include "../include/PrimaryIndex.h"
 #include "../include/Utils.h"
+#include "../include/IndexStorage.h"
 #include <algorithm>
 #include <fstream>
 using namespace std;
@@ -12,6 +13,7 @@ bool primary_insert(PrimaryIndex& index, const string& key, int offset) {
     if (pos < (int)index.size() && index[pos].key == key) return false; 
     PrimaryEntry e = { key, offset };
     index.insert(index.begin() + pos, e);                              
+    if (index_autosave) save_primary(index);
     return true;
 }
 
@@ -19,6 +21,7 @@ bool primary_remove(PrimaryIndex& index, const string& key) {
     int pos = binary_search(index, key);
     if (pos == -1) return false;
     index.erase(index.begin() + pos);                                  
+    if (index_autosave) save_primary(index);
     return true;
 }
 
@@ -46,6 +49,7 @@ bool primary_change_key(PrimaryIndex& index, const string& old_key,
     }
     index[target].key = new_key;
     index[target].offset = offset;
+    if (index_autosave) save_primary(index);
     return true;
 }
 
@@ -79,6 +83,7 @@ static int build_from_file(PrimaryIndex& index, const string& path, int rec_size
     }
     sort(index.begin(), index.end(),
               [](const PrimaryEntry& a, const PrimaryEntry& b) { return a.key < b.key; });
+    save_primary(index);
     return (int)index.size();
 }
 

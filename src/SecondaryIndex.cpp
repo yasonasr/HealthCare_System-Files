@@ -1,6 +1,7 @@
 #include "../include/SecondaryIndex.h"
 #include "../include/LinkedList.h"
 #include "../include/Utils.h"
+#include "../include/IndexStorage.h"
 #include <fstream>
 using namespace std;
 
@@ -19,6 +20,7 @@ bool secondary_insert(SecondaryIndex& index, const string& sec_key, const string
     int head = ll_insert(index[pos].head, primary_key);
     if (head < 0) return false;
     index[pos].head = head;
+    if (index_autosave) save_secondary(index);
     return true;
 }
 
@@ -27,6 +29,7 @@ bool secondary_remove(SecondaryIndex& index, const string& sec_key, const string
     if (pos == -1 || !ll_contains(index[pos].head, primary_key)) return false;
     index[pos].head = ll_remove(index[pos].head, primary_key);
     if (index[pos].head == -1) index.erase(index.begin() + pos);   // empty chain -> remove entry
+    if (index_autosave) save_secondary(index);
     return true;
 }
 
@@ -56,6 +59,7 @@ bool build_secondary_indexes(const string& doctors_path, const string& appointme
     if (!df || !af) return false;
 
     ll_reset();
+    index_autosave = false;                                 // bulk rebuild: save once at the end
     doctors_name_index.clear();
     doctors_specialty_index.clear();
     appointments_doctor_index.clear();
@@ -76,5 +80,7 @@ bool build_secondary_indexes(const string& doctors_path, const string& appointme
         secondary_insert(appointments_doctor_index, get_field(a.doctor_id, APPT_DOCID_SIZE),
                          get_field(a.id, APPT_ID_SIZE));
     }
+    index_autosave = true;
+    save_all_indexes();
     return true;
 }

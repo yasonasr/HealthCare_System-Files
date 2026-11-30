@@ -17,25 +17,26 @@ using namespace std;
 #include "src/LinkedList.cpp"
 #include "src/PrimaryIndex.cpp"
 #include "src/SecondaryIndex.cpp"
+#include "src/IndexStorage.cpp"
 #include "src/DoctorsManager.cpp"
 #include "src/AppointmentsManager.cpp"
 #include "src/Operations.cpp"
 #include "src/QueryEngine.cpp"
 
-// menu numbers (change here together with print_menu if needed)
+// menu numbers as listed in the distribution (change here if the PDF numbers differ)
 enum MenuChoice
 {
-    ADD_DOCTOR = 1,
-    ADD_APPOINTMENT = 2,
-    UPDATE_DOCTOR_NAME = 3,
-    UPDATE_DOCTOR_ID = 4,
-    UPDATE_APPT_DATE = 5,
-    DELETE_APPOINTMENT = 6,
-    DELETE_DOCTOR = 7,
-    PRINT_DOCTOR = 8,
-    PRINT_APPOINTMENT = 9,
-    WRITE_QUERY = 10,
-    EXIT_PROGRAM = 11
+    ADD_DOCTOR = 6,
+    ADD_APPOINTMENT = 7,
+    UPDATE_DOCTOR_NAME = 8,
+    UPDATE_DOCTOR_ID = 9,
+    UPDATE_APPT_DATE = 10,
+    DELETE_APPOINTMENT = 11,
+    DELETE_DOCTOR = 12,
+    PRINT_DOCTOR = 13,
+    PRINT_APPOINTMENT = 14,
+    WRITE_QUERY = 15,
+    EXIT_PROGRAM = 16
 };
 
 static bool ask(const string &prompt, string &out)
@@ -69,9 +70,9 @@ static void load_initial_data()
 static void print_menu()
 {
     cout << "\n===== Healthcare Management System =====\n"
-         << " 1. Add New Doctor\n 2. Add New Appointment\n 3. Update Doctor Name\n 4. Update Doctor ID\n"
-         << " 5. Update Appointment Date\n 6. Delete Appointment\n 7. Delete Doctor\n"
-         << " 8. Print Doctor Info\n 9. Print Appointment Info\n10. Write Query\n11. Exit\n"
+         << " 6. Add New Doctor\n 7. Add New Appointment\n 8. Update Doctor Name\n 9. Update Doctor ID\n"
+         << "10. Update Appointment Date\n11. Delete Appointment\n12. Delete Doctor\n"
+         << "13. Print Doctor Info\n14. Print Appointment Info\n15. Write Query\n16. Exit\n"
          << "Choice: ";
 }
 
@@ -83,12 +84,16 @@ int main()
         cout << "Cannot create the data files. Run the program from the project folder (it must contain data/ and indexes/).\n";
         return 1;
     }
-    build_doctors_primary();      // P3
-    build_appointments_primary(); // P3
-    build_secondary_indexes();    // P4 (calls ll_reset first)
+    if (!load_all_indexes())      // load the indexes from indexes/*.idx ...
+    {                             // ... or rebuild them from the data files (first run / missing / corrupt)
+        build_doctors_primary();      // P3
+        build_appointments_primary(); // P3
+        build_secondary_indexes();    // P4 (calls ll_reset, saves all .idx at the end)
+    }
+ cout << "Doctor Size: " << sizeof(DoctorRecord) << endl;
 
-    cout << "Doctor Size: " << sizeof(DoctorRecord) << endl;
     cout << "Appointment Size: " << sizeof(AppointmentRecord) << endl;
+
     cout << "Header Size: " << sizeof(int) << endl;
 
     load_initial_data();
@@ -176,5 +181,7 @@ int main()
             cout << "Invalid choice.\n";
         }
     }
+
+   
     return 0;
 }

@@ -1,2 +1,7 @@
 .vscode/
 .agents/
+# generated at run time (rebuilt from the data files on every start)
+*.dat
+*.idx
+healthcare
+healthcare.exe

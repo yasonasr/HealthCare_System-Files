@@ -19,10 +19,13 @@ extern SecondaryIndex appointments_doctor_index;     // Doctor ID        -> Appo
 
 bool secondary_insert(SecondaryIndex& index, const string& sec_key, const string& primary_key);
 bool secondary_remove(SecondaryIndex& index, const string& sec_key, const string& primary_key);
-bool secondary_update(SecondaryIndex& index, const string& old_sec_key,const string& new_sec_key, const string& primary_key);
+bool secondary_update(SecondaryIndex& index, const string& old_sec_key,
+                      const string& new_sec_key, const string& primary_key);
 vector<string> secondary_search(const SecondaryIndex& index, const string& sec_key);
-bool secondary_change_primary_ref(SecondaryIndex& index, const string& sec_key,const string& old_primary, const string& new_primary);
+bool secondary_change_primary_ref(SecondaryIndex& index, const string& sec_key,
+                                  const string& old_primary, const string& new_primary);
 
 // Startup: ll_reset(), then scan both data files and rebuild the three indexes.
-bool build_secondary_indexes(const string& doctors_path = DOCTORS_FILE,const string& appointments_path = APPOINTMENTS_FILE);
+bool build_secondary_indexes(const string& doctors_path = DOCTORS_FILE,
+                             const string& appointments_path = APPOINTMENTS_FILE);
 #endif
